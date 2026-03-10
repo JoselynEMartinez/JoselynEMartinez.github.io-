@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joselyn Martinez — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #f472b6;
+      --pink-light: #fce7f3;
+      --pink-mid: #fbcfe8;
+      --pink-dark: #db2777;
+      --white: #ffffff;
+      --off-white: #fafafa;
+      --gray-100: #f5f5f5;
+      --gray-200: #e5e5e5;
+      --gray-400: #a3a3a3;
+      --gray-600: #525252;
+      --gray-900: #111111;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 16px;
+      --shadow: 0 4px 32px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); overflow-x: hidden; font-size: 16px; line-height: 1.7; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink-dark); margin-bottom: 1.2rem; }
+    section h2 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300; line-height: 1.1; color: var(--gray-900); margin-bottom: 3rem; }
+    section h2 em { font-style: italic; color: var(--pink-dark); }
+
+    .btn-primary { display: inline-block; background: var(--pink-dark); color: #fff; padding: 0.85rem 2rem; border-radius: 100px; font-size: 0.9rem; font-weight: 500; transition: background 0.3s, transform 0.3s, box-shadow 0.3s; }
+    .btn-primary:hover { background: var(--pink); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,114,182,0.35); }
+    .btn-ghost { display: inline-block; color: var(--gray-600); padding: 0.85rem 2rem; border-radius: 100px; font-size: 0.9rem; border: 1.5px solid var(--gray-200); transition: border-color 0.3s, color 0.3s; }
+    .btn-ghost:hover { border-color: var(--pink); color: var(--pink-dark); }
+
+    /* NAV */
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 2.5rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled { border-color: var(--gray-200); box-shadow: 0 2px 16px rgba(0,0,0,0.04); }
+    .nav-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--pink-dark); }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a { font-size: 0.85rem; color: var(--gray-600); transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gray-900); }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--gray-900); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 2.5rem 4rem; position: relative; overflow: hidden; background: var(--white); }
+    .hero-content { max-width: 700px; position: relative; z-index: 2; }
+    .hero-eyebrow { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink-dark); margin-bottom: 1rem; }
+    .hero-name { font-family: var(--font-display); font-size: clamp(4rem, 10vw, 8rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: var(--gray-900); margin-bottom: 1.8rem; }
+    .hero-name em { font-style: italic; color: var(--pink-dark); }
+    .hero-tagline { font-size: 1.05rem; color: var(--gray-600); font-weight: 300; max-width: 480px; margin-bottom: 2.5rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .deco-circle { width: 520px; height: 520px; border-radius: 50%; background: linear-gradient(135deg, var(--pink-light), var(--pink-mid)); position: absolute; right: -160px; top: 50%; transform: translateY(-60%); pointer-events: none; z-index: 1; }
+    .deco-ring { width: 300px; height: 300px; border-radius: 50%; border: 1.5px solid var(--pink-mid); position: absolute; right: 60px; top: 15%; pointer-events: none; z-index: 1; }
+
+    /* ABOUT */
+    #about { padding: 7rem 0; background: var(--off-white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-text p { color: var(--gray-600); font-weight: 300; margin-bottom: 1.2rem; max-width: 460px; }
+    .about-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .stat-num { display: block; font-family: var(--font-display); font-size: 2.4rem; font-weight: 300; color: var(--pink-dark); line-height: 1; }
+    .stat-label { display: block; font-size: 0.75rem; color: var(--gray-400); margin-top: 0.3rem; }
+    .about-card { background: var(--white); border-radius: var(--radius); padding: 2.5rem; box-shadow: var(--shadow); border: 1px solid var(--gray-200); margin-bottom: 1.5rem; }
+    .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .about-card h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem; }
+    .about-card p { color: var(--gray-600); font-size: 0.9rem; }
+    .card-location { color: var(--pink-dark) !important; font-size: 0.8rem !important; margin-top: 0.4rem; }
+    .about-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .badge { background: var(--pink-light); color: var(--pink-dark); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.78rem; font-weight: 500; }
+
+    /* EXPERIENCE */
+    #experience { padding: 7rem 0; background: var(--white); }
+    .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+    .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; padding: 2.5rem; border-radius: var(--radius); border: 1px solid var(--gray-200); background: var(--white); }
+    .exp-item:hover { box-shadow: var(--shadow-lg); border-color: var(--pink-mid); }
+    .exp-date { font-size: 0.8rem; color: var(--gray-400); display: block; margin-bottom: 0.7rem; }
+    .exp-tag { display: inline-block; background: var(--pink-light); color: var(--pink-dark); padding: 0.3rem 0.8rem; border-radius: 100px; font-size: 0.72rem; font-weight: 500; }
+    .exp-header { margin-bottom: 1.2rem; }
+    .exp-header h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin-bottom: 0.2rem; }
+    .exp-company { color: var(--gray-400); font-size: 0.85rem; }
+    .exp-bullets { display: flex; flex-direction: column; gap: 0.6rem; }
+    .exp-bullets li { color: var(--gray-600); font-size: 0.9rem; font-weight: 300; padding-left: 1.2rem; position: relative; }
+    .exp-bullets li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); }
+    .exp-bullets strong { color: var(--gray-900); font-weight: 500; }
+    .exp-skills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+    .exp-skills span { background: var(--gray-100); color: var(--gray-600); padding: 0.3rem 0.8rem; border-radius: 100px; font-size: 0.75rem; }
+
+    /* SKILLS */
+    #skills { padding: 7rem 0; background: var(--off-white); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 4rem; }
+    .skill-card { background: var(--white); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--gray-200); }
+    .skill-card:hover { box-shadow: var(--shadow-lg); border-color: var(--pink-mid); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .skill-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .skill-card p { font-size: 0.85rem; color: var(--gray-600); font-weight: 300; line-height: 1.6; }
+    .expertise-strip { background: var(--pink-dark); border-radius: 100px; padding: 1rem 2rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .expertise-strip span { color: rgba(255,255,255,0.9); font-size: 0.8rem; }
+    .expertise-strip .dot { color: rgba(255,255,255,0.3); font-size: 0.5rem; }
+
+    /* CONTACT */
+    #contact { padding: 7rem 0; background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .contact-left p { color: var(--gray-600); font-weight: 300; max-width: 360px; }
+    .contact-right { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-link { display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem 1.5rem; background: var(--off-white); border: 1px solid var(--gray-200); border-radius: var(--radius); transition: border-color 0.3s, background 0.3s; }
+    .contact-link:hover { border-color: var(--pink-mid); background: var(--pink-light); }
+    .contact-icon { font-size: 1.4rem; }
+    .contact-type { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray-400); margin-bottom: 0.1rem; }
+    .contact-val { display: block; font-size: 0.95rem; color: var(--gray-900); }
+    .contact-btn { text-align: center; margin-top: 0.5rem; }
+
+    footer { text-align: center; padding: 2.5rem; font-size: 0.8rem; color: var(--gray-400); border-top: 1px solid var(--gray-200); }
+
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+      .deco-circle, .deco-ring { display: none; }
+    }
+    @media (max-width: 620px) {
+      .nav-links { display: none; }
+      .skills-grid { grid-template-columns: 1fr; }
+      #hero { padding: 7rem 1.5rem 4rem; }
+      .container { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-logo">JM</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Hello, I'm</p>
+      <h1 class="hero-name">Joselyn<br /><em>Martinez</em></h1>
+      <p class="hero-tagline">Supply Chain Management Student &amp; Customer Experience Specialist</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="deco-circle"></div>
+    <div class="deco-ring"></div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-label">01 / About</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Bridging people,<br /><em>process &amp; purpose.</em></h2>
+          <p>I'm a Supply Chain Management student at Rutgers Business School in Newark, NJ — with hands-on experience translating complex financial aid processes into clear, actionable guidance for hundreds of students every week.</p>
+          <p>My background blends operational thinking with genuine people skills: I thrive at the intersection of systems and human experience, ensuring every interaction is smooth, accurate, and reassuring.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num">100+</span>
+              <span class="stat-label">Students Guided Weekly</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">10%</span>
+              <span class="stat-label">Satisfaction Score Increase</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">2+</span>
+              <span class="stat-label">Years of Leadership</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="card-icon">🎓</div>
+            <h3>Rutgers Business School</h3>
+            <p>Supply Chain Management</p>
+            <p class="card-location">Newark, NJ</p>
+          </div>
+          <div class="about-badges">
+            <span class="badge">FAFSA Expert</span>
+            <span class="badge">Salesforce</span>
+            <span class="badge">Team Leadership</span>
+            <span class="badge">Student Advising</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-label">02 / Experience</div>
+      <h2>Where I've<br /><em>made an impact.</em></h2>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-date">Oct 2025 — Present</span>
+            <span class="exp-tag">Full-time</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-header">
+              <h3>Customer Service Assistant, Financial Aid</h3>
+              <p class="exp-company">Rutgers, The State University of New Jersey</p>
+            </div>
+            <ul class="exp-bullets">
+              <li>Guided <strong>100+ students weekly</strong> through financial aid procedures via in-person and digital support, improving comprehension of available financial options.</li>
+              <li>Managed accurate case documentation and resolution in <strong>Salesforce</strong>, contributing to measurable gains in case-closure efficiency.</li>
+              <li>Handled high-volume daily inquiries on FAFSA, work-study, scholarships, and loans — reducing student stress across complex financial processes.</li>
+              <li>Independently managed the waiting room during peak periods, boosting customer satisfaction scores by <strong>10%</strong>.</li>
+            </ul>
+            <div class="exp-skills">
+              <span>Salesforce</span><span>FAFSA</span><span>Customer Service</span><span>Case Management</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-date">Sep 2024 — Jun 2025</span>
+            <span class="exp-tag">Leadership</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-header">
+              <h3>Mentor</h3>
+              <p class="exp-company">Senior Advisor Club — Newark, NJ</p>
+            </div>
+            <ul class="exp-bullets">
+              <li>Mentored younger students on academic planning, career exploration, and personal development.</li>
+              <li>Reviewed and delivered constructive feedback on college admissions essays, improving writing quality, clarity, and overall impact.</li>
+              <li>Fostered leadership, communication, and coaching skills while building student confidence.</li>
+            </ul>
+            <div class="exp-skills">
+              <span>Mentorship</span><span>Essay Review</span><span>Academic Advising</span><span>Coaching</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">03 / Skills</div>
+      <h2>What I<br /><em>bring to the table.</em></h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">💬</div>
+          <h3>Communication</h3>
+          <p>Clear, empathetic communication across diverse student populations — in person, written, and digital contexts.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🗂️</div>
+          <h3>Case Management</h3>
+          <p>Proficient in Salesforce for accurate documentation, workflow tracking, and efficient case resolution.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <h3>Microsoft Office</h3>
+          <p>Excel, Word, and PowerPoint for reporting, documentation, and data organization at a professional level.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎓</div>
+          <h3>Financial Aid Knowledge</h3>
+          <p>Deep familiarity with FAFSA, work-study, scholarships, and loan processes for student support.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔄</div>
+          <h3>Workflow Coordination</h3>
+          <p>Skilled at managing high-volume environments — keeping operations running smoothly under pressure.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🌱</div>
+          <h3>Mentorship & Coaching</h3>
+          <p>Experienced in guiding students through academic, professional, and personal development journeys.</p>
+        </div>
+      </div>
+      <div class="expertise-strip">
+        <span>Student Financial Aid Support</span>
+        <span class="dot">•</span>
+        <span>High-Volume Inquiry Management</span>
+        <span class="dot">•</span>
+        <span>Documentation Accuracy</span>
+        <span class="dot">•</span>
+        <span>Client Issue Resolution</span>
+        <span class="dot">•</span>
+        <span>Digital Navigation Assistance</span>
+        <span class="dot">•</span>
+        <span>Supply Chain Management</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">04 / Contact</div>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <h2>Let's<br /><em>connect.</em></h2>
+          <p>I'm open to new opportunities, collaborations, or simply a conversation. Feel free to reach out — I'd love to hear from you.</p>
+        </div>
+        <div class="contact-right">
+          <a href="tel:9733366272" class="contact-link">
+            <span class="contact-icon">📞</span>
+            <div>
+              <span class="contact-type">Phone</span>
+              <span class="contact-val">(973) 336-6272</span>
+            </div>
+          </a>
+          <a href="mailto:jm2580@scarletmail.rutgers.edu" class="contact-link">
+            <span class="contact-icon">✉️</span>
+            <div>
+              <span class="contact-type">Email</span>
+              <span class="contact-val">jm2580@scarletmail.rutgers.edu</span>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/joselyn-e-martinez/" target="_blank" class="contact-link">
+            <span class="contact-icon">🔗</span>
+            <div>
+              <span class="contact-type">LinkedIn</span>
+              <span class="contact-val">joselyn-e-martinez</span>
+            </div>
+          </a>
+          <a href="mailto:jm2580@scarletmail.rutgers.edu" class="btn-primary contact-btn">Send a Message</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Joselyn Martinez. Designed with care.</p>
+  </footer>
+
+  <script data-cfasync="false" src="/c
